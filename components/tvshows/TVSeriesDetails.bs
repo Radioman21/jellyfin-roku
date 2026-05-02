@@ -55,6 +55,9 @@ sub init()
     m.shuffle = m.top.findNode("shuffle")
     m.shuffle.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
 
+    m.dotDotDot = m.top.findNode("dotDotDot")
+    m.dotDotDot.focusBackground = chainLookupReturn(m.global.session, "user.settings.colorCursor", ColorPalette.HIGHLIGHT)
+
     m.previouslySelectedButtonIndex = -1
     m.top.observeField("selectedButtonIndex", "onButtonSelectedChange")
     m.top.selectedButtonIndex = 0
@@ -155,6 +158,21 @@ sub setFontSizes()
     if isValid(history)
         history.font.size = 23
     end if
+end sub
+
+sub openMorePopup()
+    dialogData = []
+    paramData = {
+        id: chainLookup(m.top.itemContent, "json.id")
+    }
+
+    if chainLookupReturn(m.top.itemContent, "json.UserData.Played", false)
+        dialogData.push(tr("Mark As Unplayed"))
+    else
+        dialogData.push(tr("Mark As Played"))
+    end if
+
+    m.global.sceneManager.callFunc("optionDialog", "libraryitem", chainLookupReturn(m.top.itemContent, "json.name", tr("Options")), [], dialogData, paramData)
 end sub
 
 sub onPosterLoadStatusChanged()
@@ -461,6 +479,11 @@ function onKeyEvent(key as string, press as boolean) as boolean
 
             if m.play.hasFocus()
                 m.top.playSeriesFromStart = not m.top.playSeriesFromStart
+                return true
+            end if
+
+            if m.dotDotDot.hasFocus()
+                openMorePopup()
                 return true
             end if
 

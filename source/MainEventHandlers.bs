@@ -1854,7 +1854,7 @@ sub processLibraryItemPopup(selectedPopupButton as string, itemID as string, par
                 return
             end if
 
-            if isStringEqual(group.subtype(), "TVSeasonDetails")
+            if isStringEqual(group.subtype(), "TVSeasonDetails") or isStringEqual(group.subtype(), "TVSeriesDetails")
                 group.refreshSeasonDetailsData = not group.refreshSeasonDetailsData
                 return
             end if
@@ -1874,7 +1874,7 @@ sub processLibraryItemPopup(selectedPopupButton as string, itemID as string, par
                 return
             end if
 
-            if isStringEqual(group.subtype(), "TVSeasonDetails")
+            if isStringEqual(group.subtype(), "TVSeasonDetails") or isStringEqual(group.subtype(), "TVSeriesDetails")
                 group.refreshSeasonDetailsData = not group.refreshSeasonDetailsData
                 return
             end if
